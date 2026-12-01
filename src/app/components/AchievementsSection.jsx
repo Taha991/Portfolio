@@ -11,22 +11,24 @@ const AnimatedNumbers = dynamic(
 
 const achievementsList = [
   {
-    metric: "Projects",
-    value: "100",
+    metric: "Years of experience",
+    value: "4",
+    postfix: "+",
+  },
+  {
+    metric: "REST API endpoints designed",
+    value: "30",
     postfix: "+",
   },
   {
     prefix: "~",
-    metric: "Users",
-    value: "100,000",
+    metric: "Automated tests maintained",
+    value: "800",
   },
   {
-    metric: "Awards",
-    value: "7",
-  },
-  {
-    metric: "Years",
-    value: "5",
+    metric: "Restaurants using my ERP/POS modules",
+    value: "20",
+    postfix: "+",
   },
 ];
 
@@ -57,7 +59,9 @@ const AchievementsSection = () => {
                 />
                 {achievement.postfix}
               </h2>
-              <p className="text-[#ADB7BE] text-base">{achievement.metric}</p>
+              <p className="text-[#ADB7BE] text-base text-center max-w-[12rem]">
+                {achievement.metric}
+              </p>
             </div>
           );
         })}

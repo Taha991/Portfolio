@@ -3,39 +3,24 @@ import React, { useState } from "react";
 import GithubIcon from "../../../public/github-icon.svg";
 import LinkedinIcon from "../../../public/linkedin-icon.svg";
 import MostqelIcon from "../../../public/مستقل.png"; // Import the Mostaql icon
-import CvPreviewImage from "../../../public/Taha-Mohamed-.Net- CV.png"; // Replace with the actual image path
 import Link from "next/link";
 import Image from "next/image";
 
+const CONTACT_EMAIL = "tahamohamedman@gmail.com";
+
 const EmailSection = () => {
   const [emailSubmitted, setEmailSubmitted] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
-  const handleSubmit = async (e) => {
+  // GitHub Pages serves static files only, so there is no server to send
+  // mail from. Open the visitor's email app with the message filled in.
+  const handleSubmit = (e) => {
     e.preventDefault();
-    const data = {
-      email: e.target.email.value,
-      subject: e.target.subject.value,
-      message: e.target.message.value,
-    };
-    const JSONdata = JSON.stringify(data);
-    const endpoint = "/api/send";
-
-    const options = {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSONdata,
-    };
-
-    const response = await fetch(endpoint, options);
-    const resData = await response.json();
-
-    if (response.status === 200) {
-      console.log("Message sent.");
-      setEmailSubmitted(true);
-    }
+    const subject = e.target.subject.value;
+    const body = `${e.target.message.value}\n\nFrom: ${e.target.email.value}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setEmailSubmitted(true);
   };
 
   return (
@@ -47,12 +32,19 @@ const EmailSection = () => {
       <div className="z-10">
         <h5 className="text-xl font-bold text-white my-2">Let&apos;s Connect</h5>
         <p className="text-[#ADB7BE] mb-4 max-w-md">
-          I&apos;m currently looking for new opportunities, my inbox is always
-          open. Whether you have a question or just want to say hi, I&apos;ll
-          try my best to get back to you!
+          My inbox is always open. Whether you have a question, a project or
+          just want to say hi, I&apos;ll get back to you.
+        </p>
+        <p className="mb-4">
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="text-primary-400 hover:text-white"
+          >
+            {CONTACT_EMAIL}
+          </a>
         </p>
         <div className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl socials flex flex-row gap-2">
-          <Link href="https://github.com/taha991" target="_blank">
+          <Link href="https://github.com/Taha991" target="_blank">
             <Image src={GithubIcon} alt="Github Icon" />
           </Link>
           <Link href="https://www.linkedin.com/in/taha-mohamed-7b7ab3254/" target="_blank">
@@ -61,34 +53,14 @@ const EmailSection = () => {
           <Link href="https://mostaql.com/u/tahamohamed991" target="_blank">
             <Image src={MostqelIcon} alt="Mostaql Icon" width={48} height={48} className="rounded-full mt-[5px]" />
           </Link>
-          <a
-            href="https://drive.google.com/uc?export=download&id=14TufCnCv5dzg7xfqV900RacJETIy_y2n"
-            download="Taha-Mohamed-.Net-CV.pdf"
-            className="relative inline-block"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            <span className="hover:bg-primary-600 text-white font-medium py-2.5 px-5 rounded-lg">
-              Preview CV
-            </span>
-
-            {/* CV Preview */}
-            {isHovered && (
-              <div className="absolute top-[-420px] left-0 w-[300px] h-[400px] bg-white shadow-lg border rounded-lg overflow-hidden transition-opacity duration-300 z-50">
-                <Image
-                  src={CvPreviewImage}
-                  alt="CV Preview"
-                  layout="fill"
-                  objectFit="cover"
-                />
-              </div>
-            )}
-          </a>
         </div>
       </div>
       <div>
         {emailSubmitted ? (
-          <p className="text-green-500 text-sm mt-2">Email sent successfully!</p>
+          <p className="text-green-500 text-sm mt-2">
+            Your email app should open with your message. If it didn&apos;t,
+            write to {CONTACT_EMAIL}.
+          </p>
         ) : (
           <form className="flex flex-col" onSubmit={handleSubmit}>
             <div className="mb-6">
@@ -101,7 +73,7 @@ const EmailSection = () => {
                 id="email"
                 required
                 className="bg-[#18191E] border border-[#33353F] placeholder-[#9CA2A9] text-gray-100 text-sm rounded-lg block w-full p-2.5"
-                placeholder="Taha@google.com"
+                placeholder="you@example.com"
               />
             </div>
             <div className="mb-6">

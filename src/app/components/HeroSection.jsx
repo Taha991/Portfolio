@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
@@ -7,11 +7,11 @@ import Link from "next/link";
 import GithubIcon from "../../../public/github-icon.svg";
 import LinkedinIcon from "../../../public/linkedin-icon.svg";
 import Mostqel from "../../../public/مستقل.png";
-import CvPreviewImage from "../../../public/Taha-Mohamed-.Net- CV.png"; // Replace with the actual image path
+import { asset } from "../utils/basePath";
+
+const LINKEDIN_URL = "https://www.linkedin.com/in/taha-mohamed-7b7ab3254/";
 
 const HeroSection = () => {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
     <section className="lg:py-16">
       <div className="grid grid-cols-1 sm:grid-cols-12">
@@ -26,13 +26,17 @@ const HeroSection = () => {
               Hello, I&apos;m{" "}
             </span>
             <br></br>
-            <span style={{ fontSize: "55px" }}>
+            <span className="block text-3xl sm:text-5xl lg:text-6xl min-h-[2.5em] sm:min-h-[1.3em]">
               <TypeAnimation
                 sequence={[
                   "Taha Mohamed",
                   1500,
-                  "Software Developer",
-                  1000,
+                  "Senior Software Engineer",
+                  1200,
+                  ".NET, Azure & Kubernetes",
+                  1200,
+                  "AI integrations (MCP)",
+                  1200,
                 ]}
                 wrapper="span"
                 speed={50}
@@ -41,14 +45,17 @@ const HeroSection = () => {
             </span>
           </h1>
 
+          <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
+            I build secure, scalable backend and full-stack systems in .NET,
+            from government platforms to AI integrations running on
+            Kubernetes.
+          </p>
+
           <div className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl socials flex flex-row gap-2">
-            <Link href="https://github.com/taha991" target="_blank">
+            <Link href="https://github.com/Taha991" target="_blank">
               <Image src={GithubIcon} alt="Github Icon" />
             </Link>
-            <Link
-              href="https://www.linkedin.com/in/taha-mohamed-7b7ab3254/"
-              target="_blank"
-            >
+            <Link href={LINKEDIN_URL} target="_blank">
               <Image src={LinkedinIcon} alt="Linkedin Icon" />
             </Link>
             <Link
@@ -67,33 +74,20 @@ const HeroSection = () => {
 
           <div>
             <Link
-              href="/#contact"
+              href="#contact"
               className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-200 text-white"
             >
-              Hire Me
+              Contact Me
             </Link>
             <a
-              href="https://drive.google.com/uc?export=download&id=14TufCnCv5dzg7xfqV900RacJETIy_y2n"
-              download="Taha-Mohamed-.Net-CV.pdf" // Specify the filename to be used when downloaded
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="relative px-1 inline-block py-1 w-full sm:w-fit rounded-full bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-800 text-white mt-3"
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
             >
               <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
-                Download CV
+                View LinkedIn
               </span>
-
-              {/* CV Preview */}
-              {isHovered && (
-                <div className="absolute top-[50px] left-0 w-[500px] h-[700px] bg-white shadow-lg border rounded-lg overflow-hidden transition-opacity duration-300 z-50">
-                  <Image
-                    src={CvPreviewImage}
-                    alt="CV Preview"
-                    layout="fill"
-                    objectFit="cover"
-                  />
-                </div>
-              )}
             </a>
           </div>
         </motion.div>
@@ -105,7 +99,7 @@ const HeroSection = () => {
         >
           <div className="rounded-full bg-[#181818] w-[150px] h-[150px] lg:w-[450px] lg:h-[450px] relative flex items-center justify-center overflow-hidden">
             <Image
-              src="/images/hero-image.png"
+              src={asset("/images/hero-image.png")}
               alt="hero image"
               className="object-cover rounded-full"
               width={430}

@@ -12,7 +12,7 @@ const navLinks = [
   },
   {
     title: "Skills",
-    path: "#about",
+    path: "#skills",
   },
   {
     title: "Projects",

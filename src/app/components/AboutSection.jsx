@@ -2,33 +2,70 @@
 import React, { useTransition, useState } from "react";
 import Image from "next/image";
 import TabButton from "./TabButton";
+import { asset } from "../utils/basePath";
+
+const EXPERIENCE = [
+  {
+    role: "Software Engineer",
+    company: "Akvelon, Inc.",
+    dates: "Jan 2026 – Present · Remote",
+    summary:
+      "Build and ship AI integrations end to end: an MCP server giving AI assistants secure, per-user access to a corporate system, with OAuth 2.0 / OpenID Connect, Kubernetes, Helm and GitLab CI/CD. Azure identity and security work for an enterprise client.",
+  },
+  {
+    role: "Senior Software Engineer",
+    company: "egabi Solutions",
+    dates: "Feb 2025 – Jan 2026 · Cairo",
+    summary:
+      "Led a greenfield government platform for 2 public-sector clients (CQRS, Redis, RabbitMQ, SignalR), upgraded it from .NET 5 to .NET 8, and mentored interns and junior developers.",
+  },
+  {
+    role: "Full Stack .NET Developer",
+    company: "InfoPeak",
+    dates: "Mar 2024 – Feb 2025 · Cairo",
+    summary:
+      "Built hotel management and CRM modules with .NET Core, Angular and SQL Server, migrated legacy VB6 modules to .NET Web APIs, and connected IoT devices over TCP/IP.",
+  },
+  {
+    role: "Full Stack .NET Developer",
+    company: "EmaxIT International",
+    dates: "Jan 2023 – Mar 2024 · Giza",
+    summary:
+      "Developed ERP and POS modules used by 20+ restaurants, plus CRM features for customer profiles and loyalty programs.",
+  },
+];
 
 const TAB_DATA = [
   {
     title: "Experience",
     id: "experience",
     content: (
-      <ul className="list-disc pl-2">
-        <li key="1">
-          Full Stack .Net Developer at InfoPeak <br />
-          - Full-Time March 2024 - Present, Maadi
-        </li>
-        <li key="2">
-          .Net Developer at EmaxIT International <br />
-          - Full-Time August 2023 - February 2024, Al Jizah
-        </li>
-        <li key="3">
-          Full Stack .Net Developer at Ebdaa <br />
-          - Intern July 2023 - May 2023, Cairo
-        </li>
-        <li key="4">
-          <a
-            href="https://drive.google.com/uc?export=download&id=14TufCnCv5dzg7xfqV900RacJETIy_y2n"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download CV for more details
-          </a>
+      <ul className="space-y-5">
+        {EXPERIENCE.map((job) => (
+          <li key={job.company}>
+            <p className="font-semibold text-white">
+              {job.role} · {job.company}
+            </p>
+            <p className="text-sm text-[#ADB7BE] mb-1">{job.dates}</p>
+            <p className="text-[#ADB7BE]">{job.summary}</p>
+          </li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    title: "Education",
+    id: "education",
+    content: (
+      <ul className="space-y-2">
+        <li>
+          <p className="font-semibold text-white">
+            Bachelor of Computer Science · Thebes Academy, Giza
+          </p>
+          <p className="text-[#ADB7BE]">
+            ICPC competitor (C++ algorithmic problem solving); Head of HR at
+            the Tiba Byte tech community.
+          </p>
         </li>
       </ul>
     ),
@@ -48,22 +85,29 @@ const AboutSection = () => {
   return (
     <section className="text-white" id="about">
       <div className="md:grid md:grid-cols-2 gap-8 items-center py-8 px-4 xl:gap-16 sm:py-16 xl:px-16">
-        <Image src="/images/cpu.png" alt="About image" width={500} height={500} />
+        <Image src={asset("/images/cpu.png")} alt="About image" width={500} height={500} />
         <div className="mt-4 md:mt-0 text-left flex flex-col h-full">
           <h2 className="text-4xl font-bold text-white mb-4">About Me</h2>
           <p className="text-base lg:text-lg">
-            I am a full stack web developer with a passion for creating interactive and responsive web applications. My skills and experience are focused on developing and delivering high-quality web applications with performance and security.
+            I&apos;m a Senior Software Engineer with 4+ years of experience
+            building secure, scalable backend and full-stack systems with C#,
+            .NET, ASP.NET Core and Microsoft Azure. Today I build production AI
+            integrations (Model Context Protocol servers) with OAuth 2.0 /
+            OpenID Connect, Docker, Kubernetes and Helm. Before that I worked on
+            government platforms, hotel management, CRM and restaurant ERP/POS
+            systems. I care about systems that are secure by default, observable
+            in production, and easy for the next engineer to change.
           </p>
           <div className="flex flex-col items-center group cursor-pointer w-auto h-auto">
             <Image
-              src="/LockTop.png"
+              src={asset("/LockTop.png")}
               alt="Lock top"
               width={30}
               height={30}
               className="w-[50px] translate-y-5 transition-all duration-200 group-hover:translate-y-11"
             />
             <Image
-              src="/LockMain.png"
+              src={asset("/LockMain.png")}
               alt="Lock Main"
               width={50}
               height={50}
@@ -76,6 +120,12 @@ const AboutSection = () => {
               active={tab === "experience"}
             >
               Experience
+            </TabButton>
+            <TabButton
+              selectTab={() => handleTabChange("education")}
+              active={tab === "education"}
+            >
+              Education
             </TabButton>
           </div>
           <div className="mt-8">
